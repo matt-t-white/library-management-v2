@@ -2,7 +2,6 @@ package com.example.library.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
@@ -13,7 +12,6 @@ import lombok.NoArgsConstructor;
  */
 @Entity
 @Table(name = "books")
-@Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Book {
@@ -85,5 +83,27 @@ public class Book {
      */
     public void setAvailable(boolean available) {
         isAvailable = available;
+    }
+    
+    /**
+     * Override equals to use bookId only (standard JPA practice).
+     * This ensures Books are properly identified in collections regardless
+     * of other field values.
+     */
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Book book = (Book) o;
+        return bookId != null && bookId.equals(book.bookId);
+    }
+    
+    /**
+     * Override hashCode to use bookId only (standard JPA practice).
+     * Must be consistent with equals() implementation.
+     */
+    @Override
+    public int hashCode() {
+        return bookId != null ? bookId.hashCode() : 0;
     }
 }
