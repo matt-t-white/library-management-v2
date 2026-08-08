@@ -14,7 +14,6 @@ import org.mockito.MockitoAnnotations;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
@@ -56,7 +55,7 @@ class LibraryServiceTest {
     @DisplayName("Should successfully checkout an available book")
     void testCheckoutBook_Success() {
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(book));
         
         String result = libraryService.checkoutBook(1L, 1L);
         
@@ -85,7 +84,7 @@ class LibraryServiceTest {
     @DisplayName("Should fail to checkout a book when book does not exist")
     void testCheckoutBook_BookNotFound() {
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(99L)).thenReturn(Optional.empty());
+        when(bookRepository.findByIdForUpdate(99L)).thenReturn(Optional.empty());
         
         IllegalArgumentException exception = assertThrows(
             IllegalArgumentException.class,
@@ -100,7 +99,7 @@ class LibraryServiceTest {
     void testCheckoutBook_BookNotAvailable() {
         book.setAvailable(false);
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(book));
         
         IllegalArgumentException exception = assertThrows(
             IllegalArgumentException.class,
@@ -117,7 +116,7 @@ class LibraryServiceTest {
         book.setAvailable(false);
         
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(book));
         
         String result = libraryService.returnBook(1L, 1L);
         
@@ -146,7 +145,7 @@ class LibraryServiceTest {
     @DisplayName("Should fail to return a book when book does not exist")
     void testReturnBook_BookNotFound() {
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(99L)).thenReturn(Optional.empty());
+        when(bookRepository.findByIdForUpdate(99L)).thenReturn(Optional.empty());
         
         IllegalArgumentException exception = assertThrows(
             IllegalArgumentException.class,
@@ -160,7 +159,7 @@ class LibraryServiceTest {
     @DisplayName("Should fail to return a book that user has not checked out")
     void testReturnBook_BookNotCheckedOut() {
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(book));
         
         IllegalArgumentException exception = assertThrows(
             IllegalArgumentException.class,
@@ -180,11 +179,11 @@ class LibraryServiceTest {
         book2.setAvailable(true);
         
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(book));
         
         libraryService.checkoutBook(1L, 1L);
         
-        when(bookRepository.findById(2L)).thenReturn(Optional.of(book2));
+        when(bookRepository.findByIdForUpdate(2L)).thenReturn(Optional.of(book2));
         libraryService.checkoutBook(1L, 2L);
         
         assertEquals(2, user.getCheckedOutBooks().size());
@@ -200,7 +199,7 @@ class LibraryServiceTest {
         book.setAvailable(false);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
-        when(bookRepository.findById(1L)).thenReturn(Optional.of(book));
+        when(bookRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(book));
 
         String result = libraryService.returnBook(1L, 1L);
 
@@ -220,7 +219,7 @@ class LibraryServiceTest {
             b.setTitle("Book " + i);
             b.setAuthor("Author " + i);
             b.setAvailable(true);
-            when(bookRepository.findById(i)).thenReturn(Optional.of(b));
+            when(bookRepository.findByIdForUpdate(i)).thenReturn(Optional.of(b));
 
             libraryService.checkoutBook(1L, i);
         }
