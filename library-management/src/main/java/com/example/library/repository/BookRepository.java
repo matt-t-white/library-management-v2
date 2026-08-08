@@ -27,6 +27,6 @@ public interface BookRepository extends JpaRepository<Book, Long> {
      * @return An Optional containing the book if found
      */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
-    @Query("SELECT b FROM Book b WHERE b.id = :id")
+    @Query("SELECT b FROM Book b WHERE b.bookId = :id")
     Optional<Book> findByIdForUpdate(@Param("id") Long id);
 }
