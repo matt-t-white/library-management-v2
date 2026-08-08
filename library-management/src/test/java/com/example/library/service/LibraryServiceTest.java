@@ -4,12 +4,15 @@ import com.example.library.model.Book;
 import com.example.library.model.User;
 import com.example.library.repository.BookRepository;
 import com.example.library.repository.UserRepository;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 
@@ -22,6 +25,7 @@ import static org.mockito.Mockito.*;
  * Tests cover checkout and return operations, including success and error scenarios.
  */
 @DisplayName("LibraryService Tests")
+@ExtendWith(MockitoExtension.class)
 class LibraryServiceTest {
     
     @Mock
@@ -35,17 +39,16 @@ class LibraryServiceTest {
     
     private Book book;
     private User user;
-    
+
     @BeforeEach
     void setUp() {
-        MockitoAnnotations.openMocks(this);
-        
+
         book = new Book();
         book.setBookId(1L);
         book.setTitle("Java Programming");
         book.setAuthor("Joshua Bloch");
         book.setAvailable(true);
-        
+
         user = new User();
         user.setUserId(1L);
         user.setName("John Doe");
