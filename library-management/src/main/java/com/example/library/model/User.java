@@ -9,8 +9,8 @@ import java.util.Set;
 /**
  * Entity representing a User in the library system.
  * 
- * This class maintains information about a user and tracks the books
- * they currently have checked out from the library.
+ * This class maintains information about a user and tracks the checkouts
+ * they have made from the library.
  */
 @Entity
 @Table(name = "users")
@@ -25,14 +25,8 @@ public class User {
     @Column(nullable = false)
     private String name;
     
-    @ManyToMany
-    @JoinTable(
-        name = "user_books",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "book_id"),
-        uniqueConstraints = @UniqueConstraint(columnNames = {"book_id"})
-    )
-    private Set<Book> checkedOutBooks = new HashSet<>();
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Set<Checkout> checkouts = new HashSet<>();
 
     /**
      * Gets the user ID.
@@ -63,31 +57,47 @@ public class User {
     }
     
     /**
-     * Gets the list of books currently checked out by the user.
+     * Gets all checkouts for this user (active and returned).
      */
-    public Set<Book> getCheckedOutBooks() {
-        return checkedOutBooks;
+    public Set<Checkout> getCheckouts() {
+        return checkouts;
     }
     
     /**
-     * Sets the list of books checked out by the user.
+     * Sets the checkouts for this user.
      */
-    public void setCheckedOutBooks(Set<Book> checkedOutBooks) {
-        this.checkedOutBooks = checkedOutBooks;
+    public void setCheckouts(Set<Checkout> checkouts) {
+        this.checkouts = checkouts;
     }
     
     /**
-     * Adds a book to the user's checked-out list.
+     * Adds a checkout to this user's history.
      */
-    public void addBook(Book book) {
-        this.checkedOutBooks.add(book);
+    public void addCheckout(Checkout checkout) {
+        checkouts.add(checkout);
+        checkout.setUser(this);
     }
     
     /**
-     * Removes a book from the user's checked-out list.
+     * Removes a checkout from this user's history.
      */
-    public void removeBook(Book book) {
-        this.checkedOutBooks.remove(book);
+    public void removeCheckout(Checkout checkout) {
+        checkouts.remove(checkout);
+        checkout.setUser(null);
+    }
+    
+    /**
+     * Gets the books currently checked out by this user (convenience method for backward compatibility).
+     * This returns the items from active checkouts.
+     */
+    public Set<CirculationItem> getCheckedOutBooks() {
+        Set<CirculationItem> items = new HashSet<>();
+        for (Checkout checkout : checkouts) {
+            if (checkout.isActive()) {
+                items.add(checkout.getItem());
+            }
+        }
+        return items;
     }
     
     /**
