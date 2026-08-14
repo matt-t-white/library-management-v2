@@ -236,7 +236,7 @@ cd library-management
 # 5. Test API with cURL:
 curl -X POST http://localhost:8080/api/checkout ^
   -H "Content-Type: application/json" ^
-  -d "{\"userId\": 1, \"bookId\": 1}"
+  -d "{\"userId\": 1, \"itemId\": 1}"
 ```
 
 ---

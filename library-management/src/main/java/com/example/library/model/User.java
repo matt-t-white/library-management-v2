@@ -2,18 +2,23 @@ package com.example.library.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.HashSet;
 import java.util.Set;
 
 /**
  * Entity representing a User in the library system.
- * 
+ * <p>
  * This class maintains information about a user and tracks the books
  * they currently have checked out from the library.
  */
 @Entity
 @Table(name = "users")
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class User {
@@ -24,72 +29,34 @@ public class User {
 
     @Column(nullable = false)
     private String name;
-    
-    @ManyToMany
-    @JoinTable(
-        name = "user_books",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "book_id"),
-        uniqueConstraints = @UniqueConstraint(columnNames = {"book_id"})
-    )
-    private Set<Book> checkedOutBooks = new HashSet<>();
 
     /**
-     * Gets the user ID.
-     */
-    public Long getUserId() {
-        return userId;
-    }
-
-    /**
-     * Sets the user ID.
-     */
-    public void setUserId(Long userId) {
-        this.userId = userId;
-    }
-
-    /**
-     * Gets the user's name.
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
-     * Sets the user's name.
-     */
-    public void setName(String name) {
-        this.name = name;
-    }
-    
-    /**
+     * -- GETTER --
      * Gets the list of books currently checked out by the user.
      */
-    public Set<Book> getCheckedOutBooks() {
-        return checkedOutBooks;
-    }
-    
-    /**
-     * Sets the list of books checked out by the user.
-     */
-    public void setCheckedOutBooks(Set<Book> checkedOutBooks) {
-        this.checkedOutBooks = checkedOutBooks;
-    }
-    
+    @ManyToMany
+    @JoinTable(
+            name = "user_items",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "item_id"),
+            uniqueConstraints = @UniqueConstraint(columnNames = {"item_id"})
+    )
+    private Set<CirculationItem> checkedOutItems = new HashSet<>();
+
     /**
      * Adds a book to the user's checked-out list.
      */
-    public void addBook(Book book) {
-        this.checkedOutBooks.add(book);
+    public void addItem(CirculationItem item) {
+        this.checkedOutItems.add(item);
     }
-    
+
     /**
      * Removes a book from the user's checked-out list.
      */
-    public void removeBook(Book book) {
-        this.checkedOutBooks.remove(book);
+    public void removeItem(CirculationItem item) {
+        this.checkedOutItems.remove(item);
     }
-    
+
     /**
      * Override equals to use userId only (standard JPA practice).
      * This ensures Users are properly identified regardless of other field values.
@@ -101,7 +68,7 @@ public class User {
         User user = (User) o;
         return userId != null && userId.equals(user.userId);
     }
-    
+
     /**
      * Override hashCode to use userId only (standard JPA practice).
      * Must be consistent with equals() implementation.

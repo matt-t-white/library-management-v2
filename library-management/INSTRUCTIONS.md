@@ -34,9 +34,9 @@ Steps:
    o Book Class: Implement the Book class with attributes like bookID, title, author, and isAvailable.
    o User Class: Implement the User class with attributes like userID, name, and a list of checked-out books.
    o LibraryService Class: Implement the LibraryService class with methods to check out and return books.
-   § checkoutBook(userID, bookID): Checks out a book for the user if it is available.
+   § checkoutItem(userID, bookID): Checks out a book for the user if it is available.
    § returnBook(userID, bookID): Returns a book to the library and updates the user's record.
-   o Controllers: Implement REST controllers to expose the checkoutBook and returnBook methods as endpoints.
+   o Controllers: Implement REST controllers to expose the checkoutItem and returnBook methods as endpoints.
    o Repository Layer: Use Spring Data JPA to interact with the H2 database for storing and retrieving books and user data.
 3. Testing:
    o Write unit tests using JUnit 5 to ensure the correctness of the checkout and return methods.

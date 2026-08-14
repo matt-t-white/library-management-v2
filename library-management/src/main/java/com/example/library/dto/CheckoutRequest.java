@@ -13,5 +13,5 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class CheckoutRequest {
     private Long userId;
-    private Long bookId;
+    private Long itemId;
 }

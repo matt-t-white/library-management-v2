@@ -15,5 +15,5 @@ public class CheckoutResponse {
     private String status;
     private String message;
     private Long userId;
-    private Long bookId;
+    private Long itemId;
 }
